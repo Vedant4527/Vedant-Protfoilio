@@ -2,37 +2,15 @@ import { useState, useCallback } from "react";
 import "./styles/Work.css";
 import WorkImage from "./WorkImage";
 import { MdArrowBack, MdArrowForward } from "react-icons/md";
+import { projects as rawProjects } from "../data/projects";
 
-const projects = [
-  {
-    title: "CallHQ",
-    category: "Voice AI Calling Platform",
-    tools: "Voice AI, Calling Automation, CRM Integrations",
-    image: "/images/callhq.png",
-    link: "https://callhq.ai",
-  },
-  {
-    title: "Whatsapp Automation",
-    category: "WABA Application",
-    tools: "WhatsApp Business API, Workflow Automation, Notifications",
-    image: "/images/whatsapp.png",
-    link: "https://whatsapp.callhq.ai",
-  },
-  {
-    title: "Broki",
-    category: "Real Estate Platform for FnB Industry",
-    tools: "Property Discovery, Lead Management, Marketplace Workflows",
-    image: "/images/broki.png",
-    link: "https://broki.in",
-  },
-  {
-    title: "Orrdr.com",
-    category: "Ecommerce Platform and Mobile App",
-    tools: "Ecommerce, Mobile Experience, Order Management",
-    image: "/images/orrdr.png",
-    link: "https://orrdr.com",
-  },
-];
+const projects = rawProjects.map(project => ({
+  title: project.title,
+  category: project.category,
+  tools: project.tools.join(', '),
+  image: project.thumbnail,
+  link: project.links.demo || project.links.case_study || '#',
+}));
 
 const Work = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -63,9 +41,16 @@ const Work = () => {
   return (
     <div className="work-section" id="work">
       <div className="work-container section-container">
-        <h2>
-          My <span>Work</span>
-        </h2>
+        <div className="work-heading">
+          <p className="work-eyebrow">Selected work</p>
+          <h2>
+            Strategy, systems, and <span>execution</span>
+          </h2>
+          <p className="work-intro">
+            A snapshot of the ventures, advisory work, and operating systems I have built across
+            validation, finance, and execution.
+          </p>
+        </div>
 
         <div className="carousel-wrapper">
           {/* Navigation Arrows */}
